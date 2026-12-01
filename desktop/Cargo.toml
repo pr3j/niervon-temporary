@@ -1,0 +1,4 @@
+[workspace]
+resolver = "2"
+members = ["core", "storage", "migrate", "cli"]
+exclude = ["niervon-gui/src-tauri"]

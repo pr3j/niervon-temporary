@@ -1,0 +1,12 @@
+[package]
+name = "niervon-storage"
+version = "0.1.0"
+edition = "2021"
+description = "Embedded SQLite persistence for the Niervon ledger core."
+
+[dependencies]
+niervon-core = { path = "../core" }
+rusqlite = { version = "0.31", features = ["bundled"] }
+serde_json = "1"
+thiserror = "1"
+chrono = "0.4"

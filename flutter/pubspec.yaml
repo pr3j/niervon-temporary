@@ -1,0 +1,39 @@
+name: niervon
+description: >
+  Niervon mobile client (Flutter) — a thin UI over the niervon-api Rust
+  crate via flutter_rust_bridge. No financial logic lives here; every
+  number on screen comes from a call into the Rust core. See
+  BRIDGE_SETUP.md before running this — the generated bridge files this
+  app imports don't exist until you run flutter_rust_bridge_codegen
+  against ../../api yourself.
+publish_to: "none"
+version: 0.1.0
+
+environment:
+  sdk: ">=3.3.0 <4.0.0"
+  flutter: ">=3.19.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  # Match this exactly to `flutter_rust_bridge_codegen --version` — see
+  # BRIDGE_SETUP.md step 2.
+  flutter_rust_bridge: 2.13.0
+  freezed_annotation: ^3.0.0
+  path_provider: ^2.1.0
+  intl: ^0.19.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+  build_runner: ^2.4.0
+  freezed: ^3.0.0
+
+flutter:
+  uses-material-design: true
+
+flutter_rust_bridge:
+  rust_input: crate::api
+  rust_root: ../api
+  dart_output: lib/src/rust

@@ -1,0 +1,28 @@
+[package]
+name = "niervon-api"
+version = "0.1.0"
+edition = "2021"
+description = "Bridge crate: exposes the tested niervon-core/niervon-storage engine to the Flutter app via flutter_rust_bridge."
+
+# Standalone workspace root — deliberately NOT part of the desktop
+# project's workspace; the path deps below only *read* from it.
+[workspace]
+
+[lib]
+crate-type = ["cdylib", "staticlib", "rlib"]
+
+[dependencies]
+niervon-core = { path = "D:/Projects/CoddedProgramsProjects/Rust/Niervon2026sep5/Niervon2026sep5/core" }
+niervon-storage = { path = "D:/Projects/CoddedProgramsProjects/Rust/Niervon2026sep5/Niervon2026sep5/storage" }
+flutter_rust_bridge = "=2.13.0"
+# Pin the same rusqlite/chrono/serde versions the desktop crates use so
+# Cargo resolves one shared copy instead of building duplicates.
+rusqlite = { version = "0.31", features = ["bundled"] }
+chrono = { version = "0.4", features = ["serde"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "1"
+
+[profile.release]
+lto = true
+strip = "symbols"

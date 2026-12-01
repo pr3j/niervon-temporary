@@ -1,0 +1,19 @@
+// Cargokit wiring for the Rust `niervon_api` cdylib.
+//
+// Applied from `build.gradle.kts` — the cargokit extension is created
+// dynamically by the Groovy plugin below, which Kotlin DSL cannot see at
+// script-compile time, so the apply *and* the configuration have to live
+// here (Groovy resolves everything at execution time).
+//
+// manifestDir: relative from android/app (this project's dir). ../../..
+// climbs out of `app` -> `android` -> `flutter`; `api` is the sibling
+// bridge crate containing the `flutter_rust_bridge`-annotated cdylib.
+// libname: the cdylib name in ../api/Cargo.toml — must match
+// `kDefaultExternalLibraryLoaderConfig.stem` in lib/src/rust/frb_generated.dart.
+
+apply from: "../cargokit/gradle/plugin.gradle"
+
+cargokit {
+    manifestDir = "../../../api"
+    libname = "niervon_api"
+}

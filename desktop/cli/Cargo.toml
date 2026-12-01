@@ -1,0 +1,13 @@
+[package]
+name = "niervon-cli"
+version = "0.1.0"
+edition = "2021"
+description = "End-to-end demonstration: every niervon-core/storage/migrate capability exercised as one coherent program."
+authors = ["Niervon Team"]
+license = "MIT"
+
+[dependencies]
+niervon-core = { path = "../core" }
+niervon-storage = { path = "../storage" }
+niervon-migrate = { path = "../migrate" }
+chrono = "0.4"

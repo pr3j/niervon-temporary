@@ -1,0 +1,13 @@
+[package]
+name = "niervon-migrate"
+version = "0.1.0"
+edition = "2021"
+description = "Finwise -> Niervon migration: parses legacy localStorage JSON, validates against core invariants, reports before writing."
+
+[dependencies]
+niervon-core = { path = "../core" }
+niervon-storage = { path = "../storage" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "1"
+chrono = "0.4"
